@@ -1,0 +1,52 @@
+<!-- header.component.html -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 py-2">
+  <!-- Logo / Brand -->
+  <a
+    class="navbar-brand d-flex align-items-center ms-5"
+    routerLink="/dashboard"
+    style="font-size: 36px; font-weight: 900"
+  >
+    <img
+      src="assets/rodistaalogo.png"
+      alt="FreshCart Logo"
+      class="me-2"
+    />
+    <!-- <span class="text-primary"
+      >Rodistaa<span class="text-success">Cart</span></span> -->
+  </a>
+  <!-- Nav Links -->
+  <div class="collapse navbar-collapse" id="navbarContent">
+    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-3">
+      <li class="nav-item">
+        <a class="nav-link text-primary fw-semibold" routerLink="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard">Products</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="#">Contanct Us</a>
+      </li>
+      <!-- Icons and Login -->
+      <li class="nav-item">
+        <a class="nav-link position-relative" routerLink="/cart">
+          <i class="bi bi-cart fs-5"></i>
+          <span
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            style="font-size: 0.6rem"
+          >
+            
+          </span>
+        </a>
+      </li>
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="!authService.isLoggedIn()">
+          <a class="btn btn-success rounded" routerLink="/login">Login</a>
+        </li>
+
+        <li class="nav-item" *ngIf="authService.isLoggedIn()">
+          <button class="btn btn-danger" (click)="signOut()">Sign Out</button>
+        </li>
+      </ul>
+    </ul>
+  </div>
+</nav>

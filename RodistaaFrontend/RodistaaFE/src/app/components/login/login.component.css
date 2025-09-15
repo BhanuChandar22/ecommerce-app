@@ -1,0 +1,20 @@
+.card {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background-color: #c90d0d;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #e70707ff;
+}
+
+input.ng-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+.card-header{
+  background-color : #c90d0d;
+}

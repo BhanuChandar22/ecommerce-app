@@ -1,0 +1,21 @@
+.table img {
+  border-radius: 5px;
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  text-align: center;
+}
+
+.table thead th{
+    background-color : #14103fff;
+    color: #adb5bd;
+}
+
+h1 {
+  font-weight: bold;
+}
+
+input[type="text"] {
+  max-width: 50px;
+}

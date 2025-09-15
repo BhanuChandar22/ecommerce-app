@@ -1,0 +1,26 @@
+<!-- Sticky Navbar -->
+<div class="position-sticky top-0 z-3 bg-white">
+  <app-header></app-header>
+</div>
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar (Fixed Left) -->
+    <div class="col-3">
+      <div
+        class="position-fixed top-0 start-0 vh-100 bg-light pt-5"
+        style="width: 25%; z-index: 1"
+      >
+        <app-side-navbar></app-side-navbar>
+      </div>
+    </div>
+
+    <!-- Main Content Area (Dashboard scrolls) -->
+    <div class="col-9 offset-3">
+      <div class="pt-4">
+        <app-product-card></app-product-card>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>
+

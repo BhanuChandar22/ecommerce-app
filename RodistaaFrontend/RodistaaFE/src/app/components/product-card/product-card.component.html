@@ -1,0 +1,26 @@
+<div class="container py-5">
+  <h2 class="text-center mb-5">🔥 Popular Products</h2>
+  <div class="row g-4">
+    <div class="col-md-4" *ngFor="let product of products">
+      <div class="card product-card shadow-lg">
+        <img
+          [src]="product.imagePath"
+          class="card-img-top product-img"
+          alt="Product Image"
+        />
+        <div class="card-body">
+          <h5 class="card-title">{{ product.name }}</h5>
+          <p class="card-text text-black">{{ product.title }}</p>
+          <div
+            class="d-flex justify-content-between align-items-center fs-5 fw-bold"
+          >
+            <span class="price-tag"
+              >{{ product.price | currency : "INR" }}
+            </span>
+            <button class="btn btn-buy btn-sm text-dark" (click)="buyNow(product.id)">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

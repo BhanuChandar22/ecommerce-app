@@ -1,0 +1,19 @@
+.card {
+  border-radius: 12px;
+}
+.card-header{
+  background-color : #c90d0d;
+}
+.col-md-6 {
+  flex: 0 0 auto;
+  width: 36%;
+}
+.btn-primary {
+  background-color: #c90d0d;
+  border: none;
+  align-text:center;
+}
+
+.btn-primary:hover {
+  background-color: #e70707ff;
+}

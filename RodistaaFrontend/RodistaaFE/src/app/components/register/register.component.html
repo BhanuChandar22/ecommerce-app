@@ -1,0 +1,92 @@
+<app-header></app-header>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg">
+        <div class="card-header text-white text-center">
+          <h4> <span class="bi bi-person-badge"></span>Register Now</h4>
+        </div>
+        <div class="card-body bg-dark-subtle">
+          <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                formControlName="name"
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f['name'].errors }"
+              />
+              <div
+                *ngIf="submitted && f['name'].errors"
+                class="invalid-feedback"
+              >
+                <div *ngIf="f['name'].errors['required']">Name is required</div>
+                <div *ngIf="f['name'].errors['minlength']">
+                  Name must be at least 2 characters
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="email"
+                formControlName="email"
+                class="form-control"
+                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }"
+              />
+              <div
+                *ngIf="submitted && f['email'].errors"
+                class="invalid-feedback"
+              >
+                <div *ngIf="f['email'].errors['required']">
+                  Email is required
+                </div>
+                <div *ngIf="f['email'].errors['email']">Email is invalid</div>
+              </div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="mb-3">
+              <label for="mobileNumber" class="form-label">Mobile Number</label>
+              <input
+                type="tel"
+                id="mobileNumber"
+                formControlName="mobileNumber"
+                class="form-control"
+                [ngClass]="{
+                  'is-invalid': submitted && f['mobileNumber'].errors
+                }"
+              />
+              <div
+                *ngIf="submitted && f['mobileNumber'].errors"
+                class="invalid-feedback"
+              >
+                <div *ngIf="f['mobileNumber'].errors['required']">
+                  Mobile number is required
+                </div>
+                <div *ngIf="f['mobileNumber'].errors['pattern']">
+                  Enter a valid 10-digit number
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary w-50">Sign up</button>
+            </div>
+            <div class="text-center mt-3">
+                <hr>
+                <span class="text-muted">Already have an account? </span><a routerLink="/login" class="text-decoration-none fw-medium">Sign in</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

@@ -1,0 +1,50 @@
+.sidebar {
+      min-height: 100vh;
+      background-color: #d94242;
+      color: #fbfbfbff;
+    }
+
+    li a{
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .sidebar .nav-link {
+      color: #fff;
+      transition: background 0.3s, color 0.3s;
+    }
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background-color: #e70707ff;
+      color: #000000ff;
+    }
+
+    .sidebar .nav-link i {
+      margin-right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        transition: left 0.3s ease-in-out;
+        z-index: 1040;
+      }
+
+      .sidebar.show {
+        left: 0;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1030;
+      }
+
+      .overlay.show {
+        display: block;
+      }
+    }
